@@ -10,49 +10,57 @@
 | created_at | timestamp | NOT NULL | |
 | updated_at | timestamp | NOT NULL | |
 ​
-### Sequelize Associations
+### Sequelize Associations 
+* User.hasMany(models.Registration, { foreignKey: 'userId'});
 
-​
-## Wines �� 
+## Registration
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
 | id | integer | NOT NULL | PK |
-| name | varchar | NOT NULL | |
-| imageUrl | varchar | NOT NULL | |
-| description | text | NULL | |
-| userId | integer | NOT NULL | FK |
-| storeId | integer | NOT NULL | FK |
+| eventId | integer| NOT NULL | FK|
+| userId | integer | NOT NULL | FK|
+| ticketNum | integer| NULL| |
 | created_at | timestamp | NOT NULL | |
 | updated_at | timestamp | NOT NULL | |
 ​
 ### Sequelize Associations
-- belongsTo `Users`
-- belongsTo `Stores`
-- hasMany `CheckIns`
-​
-## Stores �� 
+*Registration.belongsTo(models.Event, { foreignKey: 'eventId'});
+*Registration.belongsTo(models.User, { foreignKey: 'userId'});
+
+## Event
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
 | id | integer | NOT NULL | PK |
-| name | string | NOT NULL, UNIQUE | |
-| ownerId | string | NOT NULL | FK |
+| name | string | NOT NULL | |
+| time| date| NOT NULL | |
+| detail | text| NOT NULL |  |
+| ticketPrice| decimal | NOT NULL |  |
+| host | integer | NOT NULL | PK |
+| pic| string | NOT NULL | PK |
+| categoryId | integer | NOT NULL | FK|
 | created_at | timestamp | NOT NULL | |
 | updated_at | timestamp | NOT NULL | |
-​
-### Sequelize Associations
-- belongsTo `Users`
-- hasMany `CheckIns`
-​
-## CheckIns ✅ 
+
+###  Sequelize Associations**
+* Event.belongsTo(models.Category, { foreignKey: 'categoryId'});
+* Event.hasMany(models.Registration, { foreignKey: 'eventId'});
+*  Event.belongsToMany(models.User);
+
+## Category
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
 | id | integer | NOT NULL | PK |
-| comments | text | NULL | |
-| userId | integer | NOT NULL | FK |
-| wineId | integer | NOT NULL | FK |
-| created_at | timestamp | NOT NULL | |
-| updated_at | timestamp | NOT NULL | |
-​
-### Sequelize Associations
-- hasMany `Users`
-- hasMany `Wines`
+| category | string | NULL | |
+
+### Sequelize Associations 
+*Category.hasMany(models.Event, { foreignKey: 'categoryId'});
+
+## Bookmarks (MAYBE DOING) 
+| column name | data type | details | key |
+| ----------- | --------- | ------- | --- |
+| id | integer | NOT NULL | PK |
+| eventId| integer | NULL | |
+| userId| integer | NULL | |
+
+
+
