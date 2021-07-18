@@ -8,10 +8,8 @@
 | hashedPassword | string | NOT NULL | |
 | created_at | timestamp | NOT NULL | |
 | updated_at | timestamp | NOT NULL | |
-​
 ### Sequelize Associations 
 * User.hasMany(models.Registration, { foreignKey: 'userId'});
-
 ## Registration
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
@@ -21,11 +19,9 @@
 | ticketNum | integer| NULL| |
 | created_at | timestamp | NOT NULL | |
 | updated_at | timestamp | NOT NULL | |
-​
 ### Sequelize Associations
-*Registration.belongsTo(models.Event, { foreignKey: 'eventId'});
-*Registration.belongsTo(models.User, { foreignKey: 'userId'});
-
+* Registration.belongsTo(models.Event, { foreignKey: 'eventId'});
+* Registration.belongsTo(models.User, { foreignKey: 'userId'});
 ## Event
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
@@ -39,21 +35,17 @@
 | categoryId | integer | NOT NULL | FK|
 | created_at | timestamp | NOT NULL | |
 | updated_at | timestamp | NOT NULL | |
-
 ###  Sequelize Associations**
 * Event.belongsTo(models.Category, { foreignKey: 'categoryId'});
 * Event.hasMany(models.Registration, { foreignKey: 'eventId'});
 *  Event.belongsToMany(models.User);
-
 ## Category
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
 | id | integer | NOT NULL | PK |
 | category | string | NULL | |
-
 ### Sequelize Associations 
 *Category.hasMany(models.Event, { foreignKey: 'categoryId'});
-
 ## Bookmarks (MAYBE DOING) 
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
