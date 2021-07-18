@@ -1,5 +1,4 @@
-# Database Schema
-​
+![schema](https://dbdiagram.io/d/60f365bb4ed9be1c05d0fb8d)
 ## Users 
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
