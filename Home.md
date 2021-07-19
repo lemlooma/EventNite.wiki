@@ -1,3 +1,8 @@
 Welcome to the EventNite wiki!
 
-[https://github.com/lemlooma/EventNite/wiki/Database-Schema/_edit](DataBase Schema)
+# [Database Schema](https://github.com/lemlooma/EventNite/wiki/Database-Schema)
+
+# [MVP Features](https://github.com/lemlooma/EventNite/wiki/MVP-Features)
+
+# [User Stories](https://github.com/lemlooma/EventNite/wiki/User-Stories)
+
