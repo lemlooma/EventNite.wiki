@@ -38,7 +38,7 @@
 ###  Sequelize Associations**
 * Event.belongsTo(models.Category, { foreignKey: 'categoryId'});
 * Event.hasMany(models.Registration, { foreignKey: 'eventId'});
-*  Event.belongsToMany(models.User);
+* Event.belongsToMany(models.User);
 ## Category
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
@@ -47,8 +47,8 @@
 | created_at | timestamp | NOT NULL | |
 | updated_at | timestamp | NOT NULL | |
 ### Sequelize Associations 
-*Category.hasMany(models.Event, { foreignKey: 'categoryId'});
-## **Bookmarks** (MAYBE DOING) 
+* Category.hasMany(models.Event, { foreignKey: 'categoryId'});
+## Bookmarks (MAYBE DOING) 
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
 | id | integer | NOT NULL | PK |
