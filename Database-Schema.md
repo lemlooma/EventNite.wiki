@@ -27,10 +27,10 @@
 | ----------- | --------- | ------- | --- |
 | id | integer | NOT NULL | PK |
 | name | string | NOT NULL | |
-| time| date| NOT NULL | |
+| time| string| NOT NULL | |
 | detail | text| NOT NULL |  |
 | ticketPrice| decimal | NOT NULL |  |
-| host | integer | NOT NULL | PK |
+| location | string | NOT NULL | PK |
 | pic| string | NOT NULL | PK |
 | categoryId | integer | NOT NULL | FK|
 | created_at | timestamp | NOT NULL | |
@@ -44,14 +44,18 @@
 | ----------- | --------- | ------- | --- |
 | id | integer | NOT NULL | PK |
 | category | string | NULL | |
+| created_at | timestamp | NOT NULL | |
+| updated_at | timestamp | NOT NULL | |
 ### Sequelize Associations 
 *Category.hasMany(models.Event, { foreignKey: 'categoryId'});
-## Bookmarks (MAYBE DOING) 
+## **Bookmarks** (MAYBE DOING) 
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
 | id | integer | NOT NULL | PK |
 | eventId| integer | NULL | |
 | userId| integer | NULL | |
+| created_at | timestamp | NOT NULL | |
+| updated_at | timestamp | NOT NULL | |
 
 
 
