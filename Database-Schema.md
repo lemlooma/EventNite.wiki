@@ -32,6 +32,7 @@
 | ticketPrice| decimal | NOT NULL |  |
 | location | string | NOT NULL | PK |
 | pic| string | NOT NULL | PK |
+| userId | integer | NOT NULL | FK|
 | categoryId | integer | NOT NULL | FK|
 | created_at | timestamp | NOT NULL | |
 | updated_at | timestamp | NOT NULL | |
@@ -39,7 +40,7 @@
 * Event.belongsTo(models.Category, { foreignKey: 'categoryId'});
 * Event.hasMany(models.Registration, { foreignKey: 'eventId'});
 * Event.belongsToMany(models.User);
-## Category
+## Category (future implementation)
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
 | id | integer | NOT NULL | PK |
@@ -48,7 +49,7 @@
 | updated_at | timestamp | NOT NULL | |
 ### Sequelize Associations 
 * Category.hasMany(models.Event, { foreignKey: 'categoryId'});
-## Bookmarks (MAYBE DOING) 
+## Bookmarks  
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
 | id | integer | NOT NULL | PK |
